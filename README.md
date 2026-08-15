@@ -12,27 +12,21 @@ documents, or ship a model runtime. These packages do.
 | Package | Status | Depends on TalaDB |
 | --- | --- | --- |
 | [`@taladb/embed`](packages/embed) | **shipping** | no |
-| `@taladb/extract` | planned | no |
+| [`@taladb/extract`](packages/extract) | **shipping** | no |
 | `@taladb/mcp` | planned | yes |
 
 **`@taladb/embed`** — text embeddings from a local model (Transformers.js) or
 any embedding API, with vector width carried on the provider so it cannot drift
 from the index.
 
-**`@taladb/extract`** — PDF and EPUB into ordered blocks with locators, so
-retrieved passages can cite where they came from. EPUB first.
+**`@taladb/extract`** — EPUB, DOCX, Markdown, HTML, and plain text into ordered
+blocks with locators, plus structure-aware chunking, so retrieved passages can
+cite where they came from. PDF is planned as a separate module, because it is
+the one format that does not belong in TypeScript.
 
 **`@taladb/mcp`** — a local corpus exposed as an MCP tool, so an agent can
 search documents that never leave the machine.
 
-## Why a separate repo
-
-TalaDB 0.11.0 narrowed itself to an embedded document and vector database and
-dropped replication to shrink the surface that hardening has to cover. A PDF
-parser in that Cargo workspace would re-widen it, and slow the test loop for
-work that has nothing to do with the database.
-
-So the pipeline lives here, and one rule holds it together:
 
 > **This repo depends on TalaDB. TalaDB never depends on this repo.**
 
