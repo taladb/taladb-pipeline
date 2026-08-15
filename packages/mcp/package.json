@@ -1,0 +1,73 @@
+{
+  "name": "@taladb/mcp",
+  "version": "0.1.0",
+  "description": "MCP server exposing a local TalaDB corpus as agent-callable search — documents that never leave the machine",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "bin": {
+    "taladb-mcp": "dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "rag",
+    "retrieval",
+    "local-first",
+    "agent",
+    "tools",
+    "taladb"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taladb/taladb-pipeline.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/taladb/taladb-pipeline/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@taladb/embed": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "peerDependencies": {
+    "taladb": ">=0.10.2"
+  },
+  "peerDependenciesMeta": {
+    "taladb": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "taladb": "^0.10.2",
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0"
+  }
+}
