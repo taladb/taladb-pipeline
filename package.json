@@ -1,0 +1,25 @@
+{
+  "name": "taladb-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Document ingestion and retrieval pipeline packages for TalaDB",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taladb/taladb-pipeline.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "pnpm run -r build",
+    "typecheck": "pnpm run -r typecheck",
+    "test": "pnpm run -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0"
+  }
+}

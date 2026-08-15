@@ -1,0 +1,66 @@
+{
+  "name": "@taladb/embed",
+  "version": "0.1.0",
+  "description": "Text embedding providers for on-device and remote RAG pipelines — local models via Transformers.js, or any embedding API",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "embeddings",
+    "embedding",
+    "transformers.js",
+    "onnx",
+    "rag",
+    "vector",
+    "semantic-search",
+    "on-device-ai",
+    "local-first",
+    "browser"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taladb/taladb-pipeline.git",
+    "directory": "packages/embed"
+  },
+  "bugs": {
+    "url": "https://github.com/taladb/taladb-pipeline/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
+  }
+}
